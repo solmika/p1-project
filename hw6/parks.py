@@ -17,18 +17,18 @@ def search_parks(term):
         r = requests.get(url,params=params,headers=headers,timeout=10)
 
 
-    except requests.RequestException:
+    except requests.RequestException:  #catches wifi drosp, timeout, etc
         return None
 
 
-    if r.status_code != 200:
+    if r.status_code != 200: #connected by server said "no"!
         return None
 
 
-    data = (r.json())
+    data = r.json() #converts plain wall of text to a python dictionary
    
-    complete_results = (data["data"][:1])
-    print(f"{len(data)} results found. Results:")
+    complete_results = (data["data"])
+    print(f"{len(complete_results)} results found. Results:")
     print()
     return complete_results
 

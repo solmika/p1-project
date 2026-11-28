@@ -28,24 +28,5 @@ def results():
     return render_template("results.html", state=typed_state, parks=parks)
 
 
-@app.route("/save", methods=["POST"])
-def save():
-    art = {key: request.form.get(key, "") for key in ["title", "artist", "made_in", "date", "image", "link"]}
-    if art["link"]:
-        add_to_lesson(art)
-    return redirect("/lesson")
-
-
-@app.route("/remove", methods=["POST"])
-def remove():
-    remove_from_lesson(request.form.get("link", ""))
-    return redirect("/lesson")
-
-
-@app.route("/lesson")
-def lesson():
-    return render_template("lesson.html", artworks=load_lesson())
-
-
 if __name__ == "__main__":
     app.run(debug=True)
