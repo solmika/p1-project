@@ -4,8 +4,7 @@ import requests
 from flask import Flask, redirect, render_template, request
 
 #from parks import search_parks
-from api import parks_by_state, get_campgrounds, get_activities
-import weather
+from api import parks_by_state, get_campgrounds, get_activities, get_weather
 
 load_dotenv()
 NPS_KEY = os.getenv("NPS_API_KEY")
@@ -49,7 +48,7 @@ def weather_info():
     lat = request.args.get("lat", "").strip()
     lon = request.args.get("lon", "").strip()
     try:
-        weather_data = weather.get_weather(lat, lon)
+        weather_data = get_weather(lat, lon)
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
     return render_template("weather_info.html", lat=lat, lon=lon, weather=weather_data)
