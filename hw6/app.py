@@ -31,7 +31,7 @@ def results():
 from datetime import date, timedelta   # add this at the TOP of app.py, with your other imports
 
 @app.route("/park-info")
-#helped with AI code
+# helped with AI code
 def park_info():
     park_code = request.args.get("parkCode", "").strip()
 
