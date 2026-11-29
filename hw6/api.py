@@ -44,18 +44,18 @@ def get_campgrounds(park_code):
 
     return response.json()["data"]
 
-# def get_activities(park_code):
-#     load_dotenv()
-#     key = os.getenv("NPS_API_KEY")
-#     url = "https://developer.nps.gov/api/v1/activities/parks"
-#     params = {"parkCode": park_code, "api_key": key}
-#     response = requests.get(url, params=params, timeout=10)
+def get_activities(park_code):
+     load_dotenv()
+     key = os.getenv("NPS_API_KEY")
+     url = "https://developer.nps.gov/api/v1/activities/parks"
+     params = {"parkCode": park_code, "api_key": key}
+     response = requests.get(url, params=params, timeout=10)
 
-#     if response.status_code != 200:
-#         print("Request failed. Your status code is", response.status_code, response.reason)
-#         return None
+     if response.status_code != 200:
+         print("Request failed. Your status code is", response.status_code, response.reason)
+         return None
 
-#     return response.json()["data"]
+     return response.json()["data"]
 
 def get_weather(lat, lon, start_date, end_date):
     url = "https://api.open-meteo.com/v1/forecast"

@@ -3,9 +3,8 @@ from dotenv import load_dotenv
 import requests
 from flask import Flask, redirect, render_template, request
 
-#from parks import search_parks
-from api import parks_by_state, get_campgrounds, get_weather, parks_by_code
-# get_activities is not used for now
+
+from api import parks_by_state, get_campgrounds, get_activities, get_weather, parks_by_code
 
 load_dotenv()
 NPS_KEY = os.getenv("NPS_API_KEY")
@@ -32,7 +31,7 @@ def results():
 from datetime import date, timedelta   # add this at the TOP of app.py, with your other imports
 
 @app.route("/park-info")
-# helped with AI code
+#helped with AI code
 def park_info():
     park_code = request.args.get("parkCode", "").strip()
 
@@ -48,7 +47,7 @@ def park_info():
         park_name = park["fullName"]
 
         campgrounds = get_campgrounds(park_code)
-        # activities = get_activities(park_code)
+        activities = get_activities(park_code)
 
         # 2. Weather block (after campgrounds/activities, still inside the try)
         weather = None
@@ -70,7 +69,7 @@ def park_info():
 
     # 3. Pass everything to the template (replace your old return line)
     today = date.today()
-    return render_template("park_info.html",
+    return render_template("park-info.html",
         park_code=park_code, park_name=park_name,
         campgrounds=campgrounds, activities=activities,
         weather=weather, weather_error=weather_error,
