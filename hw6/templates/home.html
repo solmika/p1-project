@@ -14,3 +14,7 @@
     <input id="stateCode" name="stateCode" value="{{ stateCode }}" placeholder="WA">
     <button>Find parks</button>
   </form>
+  
+  {% if error %}
+    <p role="alert" style="color: red;">{{ error }}</p>
+  {% endif %}

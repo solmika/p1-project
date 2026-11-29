@@ -13,7 +13,7 @@ def search_parks(term):
         FIELDS = "fullName,description,latLong"
         headers = {"NPS-User-Agent": "HCDE310 student project"}
         url = "https://developer.nps.gov/api/v1/parks"
-        params ={"q": term, "fields": FIELDS, "api_key": key}
+        params ={"stateCode": term, "fields": FIELDS, "api_key": key}
         r = requests.get(url,params=params,headers=headers,timeout=10)
 
 
@@ -37,6 +37,8 @@ results = search_parks("WA")
 for c in results:
         print(f"Park name: {c['fullName']}\nDescription: {c['description']}\n")
         latitude, longitude = c['latLong'].split(',')
+
+
 
 
     
