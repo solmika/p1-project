@@ -4,7 +4,7 @@ import requests
 from flask import Flask, redirect, render_template, request
 
 #from parks import search_parks
-from api import parks_by_state
+from api import parks_by_state, get_campgrounds, get_activities
 import weather
 
 load_dotenv()
@@ -29,13 +29,16 @@ def results():
     return render_template("results.html", state=typed_state, parks=parks)
 
 
-if __name__ == "__main__":
-    app.run(debug=True)
-
 @app.route("/park-info")
 def park_info():
     park_code = request.args.get("parkCode", "").strip()
-    if not park_code:
-        return render_template("home.html", error="Invalid park code.")
+    try:
+        campgrounds = get_campgrounds(park_code)
+        activities = get_activities(park_code)
+    except requests.RequestException:
+        return render_template("home.html", error="Something's down. Please try again in a few minutes.")
     # Add logic to fetch and display park information
-    return render_template("park_info.html", park_code=park_code)
+    return render_template("park_info.html", park_code=park_code, campgrounds=campgrounds, activities=activities)
+
+if __name__ == "__main__":
+    app.run(debug=True)
