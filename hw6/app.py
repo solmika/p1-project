@@ -31,6 +31,7 @@ def results():
 
 @app.route("/park-info")
 def park_info():
+    # Fetch and display information for a specific park based on the provided park code
     park_code = request.args.get("parkCode", "").strip()
     try:
         campgrounds = get_campgrounds(park_code)
@@ -42,6 +43,16 @@ def park_info():
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
     # Add logic to fetch and display park information
     return render_template("park_info.html", park_code=park_code, campgrounds=campgrounds, activities=activities)
+
+def weather_info():
+    # Fetch and display weather information for a specific location based on latitude and longitude
+    lat = request.args.get("lat", "").strip()
+    lon = request.args.get("lon", "").strip()
+    try:
+        weather_data = weather.get_weather(lat, lon)
+    except requests.RequestException:
+        return render_template("home.html", error="Something's down. Please try again in a few minutes.")
+    return render_template("weather_info.html", lat=lat, lon=lon, weather=weather_data)
 
 if __name__ == "__main__":
     app.run(debug=True)
