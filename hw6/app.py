@@ -4,7 +4,8 @@ import requests
 from flask import Flask, redirect, render_template, request
 
 #from parks import search_parks
-from api import parks_by_state, get_campgrounds, get_activities, get_weather, parks_by_code
+from api import parks_by_state, get_campgrounds, get_weather, parks_by_code
+# get_activities is not used for now
 
 load_dotenv()
 NPS_KEY = os.getenv("NPS_API_KEY")
