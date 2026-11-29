@@ -42,7 +42,7 @@ def get_activities(park_code):
 
     return response.json()["data"]
 
-def get_weather(lat, lon):
+def get_weather(lat, lon, start_date, end_date):
     url = "https://api.open-meteo.com/v1/forecast"
     params = {"latitude": lat, "longitude": lon, 
         "daily": ["temperature_2m_max", "temperature_2m_min", "uv_index_max", "wind_speed_10m_max", "precipitation_probability_max"],
@@ -50,7 +50,8 @@ def get_weather(lat, lon):
         "wind_speed_unit": "mph",
         "temperature_unit": "fahrenheit",
         "precipitation_unit": "inch",
-        "forecast_days": 3}
+        "start_date": start_date,
+        "end_date": end_date}
     response = requests.get(url, params=params, timeout=10)
 
     if response.status_code != 200:
