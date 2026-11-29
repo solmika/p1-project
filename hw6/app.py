@@ -4,7 +4,6 @@ import requests
 from flask import Flask, redirect, render_template, request
 
 from parks import search_parks
-from weather import Weather
 
 load_dotenv()
 NPS_KEY = os.getenv("NPS_API_KEY")
@@ -21,7 +20,7 @@ def results():
         return render_template("home.html", error="Type a state (in abbreviated form) to search.")
     try:
         parks = search_parks(typed_state)
-        if parks is None:
+        if not parks:        #catches empty list when someone cathches fake state 
             return render_template("home.html", error=f"We couldn't find parks in \"{typed_state}\". Check the spelling or ensure that the state is in abbreviated form.")
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
