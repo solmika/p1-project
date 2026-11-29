@@ -32,10 +32,7 @@ def results():
 def park_info():
     #Fetch and display information for a specific park based on the provided park code
     park_code = request.args.get("parkCode", "").strip()
-    park = parks_by_code(park_code)[0]
-    park_name = park["fullName"]
-    lat = park["latLong"]["latitude"]
-    lon = park["latLong"]["longitude"]
+    park_name = parks_by_code(park_code)[0]["fullName"]
     try:
         campgrounds = get_campgrounds(park_code)
     except requests.RequestException:
