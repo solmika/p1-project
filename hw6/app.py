@@ -28,21 +28,52 @@ def results():
     return render_template("results.html", state=typed_state, parks=parks)
 
 
+from datetime import date, timedelta   # add this at the TOP of app.py, with your other imports
+
 @app.route("/park-info")
+#helped with AI code
 def park_info():
-    #Fetch and display information for a specific park based on the provided park code
     park_code = request.args.get("parkCode", "").strip()
-    park_name = parks_by_code(park_code)[0]["fullName"]
+
+    # 1. Read the dates from the URL (right after park_code)
+    start_date = request.args.get("start_date", "").strip()
+    end_date = request.args.get("end_date", "").strip()
+
     try:
+        parks = parks_by_code(park_code)
+        if not parks:
+            return render_template("home.html", error="We couldn't find that park.")
+        park = parks[0]
+        park_name = park["fullName"]
+
         campgrounds = get_campgrounds(park_code)
-    except requests.RequestException:
-        return render_template("home.html", error="Something's down. Please try again in a few minutes.")
-    try:
         activities = get_activities(park_code)
+
+        # 2. Weather block (after campgrounds/activities, still inside the try)
+        weather = None
+        weather_error = None
+        if start_date and end_date:
+            if end_date < start_date:
+                weather_error = "The end date can't be before the start date."
+            elif park.get("latitude") and park.get("longitude"):
+                weather = get_weather(park["latitude"], park["longitude"], start_date, end_date)
+                if weather is None:
+                    weather_error = "Couldn't load weather for those dates."
+            else:
+                weather_error = "This park has no coordinates listed."
+
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
-    # Add logic to fetch and display park information
-    return render_template("park_info.html", park_code=park_code, park_name=park_name, campgrounds=campgrounds, activities=activities)
+
+    # 3. Pass everything to the template (replace your old return line)
+    today = date.today()
+    return render_template("park_info.html",
+        park_code=park_code, park_name=park_name,
+        campgrounds=campgrounds, activities=activities,
+        weather=weather, weather_error=weather_error,
+        start_date=start_date, end_date=end_date,
+        min_date=today.isoformat(),
+        max_date=(today + timedelta(days=14)).isoformat())
 
 def weather_info():
     # Fetch and display weather  information for a specific location based on latitude and longitude

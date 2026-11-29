@@ -10,7 +10,7 @@
   <h1>{{ park_name or park_code }}</h1>
 
   <!-- Save button -->
-  <form action="/saved" method="post">
+  <form action="/save" method="post">
     <input type="hidden" name="parkCode" value="{{ park_code }}">
     <input type="hidden" name="park_name" value="{{ park_name }}">
     <input type="hidden" name="start_date" value="{{ start_date or '' }}">
@@ -41,10 +41,10 @@
       {% for day in weather %}
         <div>
           <h3>{{ day.date }}</h3>
-          <p>High: {{ day.temperature_2m_max }} °F / Low: {{ day.temperature_2m_min }} °F</p>
-          <p>UV index: {{ day.uv_index_max }}</p>
-          <p>Max wind: {{ day.wind_speed_10m_max }} mph</p>
-          <p>Chance of precipitation: {{ day.precipitation_probability_max }}%</p>
+          <p>High: {{ day.max_temp }} °F / Low: {{ day.min_temp }} °F</p>
+<p>UV index: {{ day.uv_index }}</p>
+<p>Max wind: {{ day.wind }} mph</p>
+<p>Chance of precipitation: {{ day.precip }}%</p>
         </div>
       {% endfor %}
     {% else %}
