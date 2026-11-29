@@ -34,6 +34,9 @@ def park_info():
     park_code = request.args.get("parkCode", "").strip()
     try:
         campgrounds = get_campgrounds(park_code)
+    except requests.RequestException:
+        return render_template("home.html", error="Something's down. Please try again in a few minutes.")
+    try:
         activities = get_activities(park_code)
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
