@@ -56,7 +56,7 @@ def weather_info():
         weather_data = get_weather(lat, lon, start_date, end_date)
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
-    return render_template("park-info.html", weather=weather_data)
+    return render_template("park_info.html", weather=weather_data)
 
 if __name__ == "__main__":
     app.run(debug=True)
