@@ -57,10 +57,12 @@ def park_info():
                 weather_error = "The end date can't be before the start date."
             elif park.get("latitude") and park.get("longitude"):
                 weather = get_weather(park["latitude"], park["longitude"], start_date, end_date)
+                return render_template("park-info.html", weather=weather)
+                
+            else:
                 if weather is None:
                     weather_error = "Couldn't load weather for those dates."
-            else:
-                weather_error = "This park has no coordinates listed."
+                    return render_template("park-info.html", weather=weather, weather_error=weather_error)
 
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
