@@ -45,7 +45,7 @@ def park_info():
     return render_template("park_info.html", park_code=park_code, park_name=park_name, campgrounds=campgrounds, activities=activities)
 
 def weather_info():
-    # Fetch and display weather information for a specific location based on latitude and longitude
+    # Fetch and display weather  information for a specific location based on latitude and longitude
     park_code = request.args.get("parkCode", "").strip()
     park_name = parks_by_code(park_code)[0]["latlong"]
     lat = park_name.split(",")[0]
