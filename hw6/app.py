@@ -4,6 +4,7 @@ import requests
 from flask import Flask, redirect, render_template, request
 
 from parks import search_parks
+from weather import Weather
 
 load_dotenv()
 NPS_KEY = os.getenv("NPS_API_KEY")
