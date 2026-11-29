@@ -47,7 +47,7 @@ def park_info():
         park_name = park["fullName"]
 
         campgrounds = get_campgrounds(park_code)
-        activities = get_activities(park_code)
+        # activities = get_activities(park_code)
 
         # 2. Weather block (after campgrounds/activities, still inside the try)
         weather = None
