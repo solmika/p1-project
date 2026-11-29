@@ -1,18 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><title>National Park Information</title></head>
-<body>
-  <h1>National Park Information</h1>
-  <p>Enter a state name in abbreviated form (e.g., "NY" for New York) and find a list of National Parks in that state.
-     <a href="/saved">Saved parks: ({{ park_count }} saved)</a></p>
-
-  <form action="/results">
-    <label for="stateCode">Enter a state:</label>
-    <input id="stateCode" name="stateCode" value="{{ stateCode }}" placeholder="WA">
-    <button>Find parks</button>
-  </form>
-
-  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+ {% if error %}<p role="alert">{{ error }}</p>{% endif %}
 
   {% macro artwork_list(artworks) %}
     <ul>
