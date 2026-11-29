@@ -4,7 +4,7 @@ import requests
 from flask import Flask, redirect, render_template, request
 
 #from parks import search_parks
-from api import parks_by_state, get_campgrounds, get_activities, get_weather
+from api import parks_by_state, get_campgrounds, get_activities, get_weather, parks_by_code
 
 load_dotenv()
 NPS_KEY = os.getenv("NPS_API_KEY")
@@ -32,7 +32,7 @@ def results():
 def park_info():
     # Fetch and display information for a specific park based on the provided park code
     park_code = request.args.get("parkCode", "").strip()
-    park_name = request.args.get("fullName", "").strip()
+    park_name = parks_by_code(park_code)[0]["fullName"]
     try:
         campgrounds = get_campgrounds(park_code)
     except requests.RequestException:
@@ -42,19 +42,21 @@ def park_info():
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
     # Add logic to fetch and display park information
-    return render_template("park_info.html", park_code=park_code, park_name=park_name, start_date=start_date, end_date=end_date, campgrounds=campgrounds, activities=activities)
+    return render_template("park_info.html", park_code=park_code, park_name=park_name, campgrounds=campgrounds, activities=activities)
 
 def weather_info():
     # Fetch and display weather information for a specific location based on latitude and longitude
-    lat = request.args.get("lat", "").strip()
-    lon = request.args.get("lon", "").strip()
+    park_code = request.args.get("parkCode", "").strip()
+    park_name = parks_by_code(park_code)[0]["latlong"]
+    lat = park_name.split(",")[0]
+    lon = park_name.split(",")[1]
     start_date = request.args.get("start_date", "").strip()
     end_date = request.args.get("end_date", "").strip()
     try:
-        weather_data = get_weather(lat, lon)
+        weather_data = get_weather(lat, lon, start_date, end_date)
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
-    return render_template("weather_info.html", lat=lat, lon=lon, start_date=start_date, end_date=end_date, weather=weather_data)
+    return render_template("weather_info.html", weather=weather_data)
 
 if __name__ == "__main__":
     app.run(debug=True)
