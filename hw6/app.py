@@ -32,6 +32,7 @@ def results():
 def park_info():
     # Fetch and display information for a specific park based on the provided park code
     park_code = request.args.get("parkCode", "").strip()
+    park_name = request.args.get("fullName", "").strip()
     try:
         campgrounds = get_campgrounds(park_code)
     except requests.RequestException:
@@ -41,7 +42,7 @@ def park_info():
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
     # Add logic to fetch and display park information
-    return render_template("park_info.html", park_code=park_code, campgrounds=campgrounds, activities=activities)
+    return render_template("park_info.html", park_code=park_code, park_name=park_name, start_date=start_date, end_date=end_date, campgrounds=campgrounds, activities=activities)
 
 def weather_info():
     # Fetch and display weather information for a specific location based on latitude and longitude
