@@ -28,7 +28,7 @@ def results():
     return render_template("results.html", state=typed_state, parks=parks)
 
 
-@app.route("/park-info")
+@app.route("/park_info")
 def park_info():
     # Fetch and display information for a specific park based on the provided park code
     park_code = request.args.get("parkCode", "").strip()

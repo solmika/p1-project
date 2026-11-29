@@ -10,7 +10,7 @@
   <h1>{{ park_name or park_code }}</h1>
 
   <!-- Save button -->
-  <form action="/save" method="post">
+  <form action="/saved" method="post">
     <input type="hidden" name="parkCode" value="{{ park_code }}">
     <input type="hidden" name="park_name" value="{{ park_name }}">
     <input type="hidden" name="start_date" value="{{ start_date or '' }}">
@@ -21,7 +21,7 @@
   <!-- Weather calendar -->
   <section>
     <h2>Weather</h2>
-    <form action="/park-info" method="get">
+    <form action="/park_info" method="get">
       <input type="hidden" name="parkCode" value="{{ park_code }}">
       <input type="hidden" name="name" value="{{ park_name }}">
       <label>Start date
