@@ -48,6 +48,8 @@ def weather_info():
     # Fetch and display weather information for a specific location based on latitude and longitude
     lat = request.args.get("lat", "").strip()
     lon = request.args.get("lon", "").strip()
+    start_date = request.args.get("start_date", "").strip()
+    end_date = request.args.get("end_date", "").strip()
     try:
         weather_data = get_weather(lat, lon)
     except requests.RequestException:
