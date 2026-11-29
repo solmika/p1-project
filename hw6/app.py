@@ -77,19 +77,5 @@ def park_info():
         min_date=today.isoformat(),
         max_date=(today + timedelta(days=14)).isoformat())
 
-def weather_info():
-    # Fetch and display weather  information for a specific location based on latitude and longitude
-    park_code = request.args.get("parkCode", "").strip()
-    park_name = parks_by_code(park_code)[0]["latlong"]
-    lat = park_name.split(",")[0]
-    lon = park_name.split(",")[1]
-    start_date = request.args.get("start_date", "").strip()
-    end_date = request.args.get("end_date", "").strip()
-    try:
-        weather_data = get_weather(lat, lon, start_date, end_date)
-    except requests.RequestException:
-        return render_template("home.html", error="Something's down. Please try again in a few minutes.")
-    return render_template("park_info.html", weather=weather_data)
-
 if __name__ == "__main__":
     app.run(debug=True)
