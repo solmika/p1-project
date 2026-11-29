@@ -28,11 +28,14 @@ def results():
     return render_template("results.html", state=typed_state, parks=parks)
 
 
-@app.route("/park_info")
+@app.route("/park-info")
 def park_info():
-    # Fetch and display information for a specific park based on the provided park code
+    #Fetch and display information for a specific park based on the provided park code
     park_code = request.args.get("parkCode", "").strip()
-    park_name = parks_by_code(park_code)[0]["fullName"]
+    park = parks_by_code(park_code)[0]
+    park_name = park["fullName"]
+    lat = park["latLong"]["latitude"]
+    lon = park["latLong"]["longitude"]
     try:
         campgrounds = get_campgrounds(park_code)
     except requests.RequestException:
