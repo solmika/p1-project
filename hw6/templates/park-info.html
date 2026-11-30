@@ -10,7 +10,7 @@
   <h1>{{ park_name or park_code }}</h1>
 
   <!-- Save button -->
-  <form action="/saved-parks" method="post">
+  <form action="/save" method="post">
     <input type="hidden" name="parkCode" value="{{ park_code }}">
     <input type="hidden" name="park_name" value="{{ park_name }}">
     <button type="submit">Save this park</button>
