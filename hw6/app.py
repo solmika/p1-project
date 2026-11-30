@@ -67,7 +67,7 @@ def park_info():
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
 
-    # 3. Pass everything to the template (replace your old return line)
+    # 3.Pass everything to the template (replace your old return line)
     today = date.today()
     return render_template("park-info.html",
         park_code=park_code, park_name=park_name,
