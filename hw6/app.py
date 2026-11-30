@@ -57,12 +57,18 @@ def park_info():
                 weather_error = "The end date can't be before the start date."
             elif park.get("latitude") and park.get("longitude"):
                 weather = get_weather(park["latitude"], park["longitude"], start_date, end_date)
-                return render_template("park-info.html", weather=weather)
+                return render_template("park-info.html", park_code=park_code, park_name=park_name,
+                        campgrounds=campgrounds, activities=activities,
+                        weather=weather, weather_error=weather_error,
+                        start_date=start_date, end_date=end_date,)
                 
             else:
                 if weather is None:
                     weather_error = "Couldn't load weather for those dates."
-                    return render_template("park-info.html", weather=weather, weather_error=weather_error)
+                    return render_template("park-info.html",park_code=park_code, park_name=park_name,
+                            campgrounds=campgrounds, activities=activities,
+                            weather=weather, weather_error=weather_error,
+                            start_date=start_date, end_date=end_date,)
 
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
