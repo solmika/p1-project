@@ -77,6 +77,15 @@ def park_info():
         min_date=today.isoformat(),
         max_date=(today + timedelta(days=14)).isoformat())
 
-if __name__ == "__main__":
-    app.run(debug=True)
+@app.route("/save", methods=["POST"])
+def save():
+    park_code = request.form.get("parkCode", "").strip()
+    start_date = request.form.get("start_date", "").strip()
+    end_date = request.form.get("end_date", "").strip()
+
+    if not park_code:
+        return render_template("home.html", error="No park code provided.")
+
+    # Redirect to the park-info page with the park code and dates in the URL
+    return redirect(f"/park-info?parkCode={park_code}&start_date={start_date}&end_date={end_date}") 
     
