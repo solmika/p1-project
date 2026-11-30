@@ -1,20 +1,19 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>My lesson: Art From a Place</title></head>
+<head><meta charset="utf-8"><title>My parks: saved National Parks</title></head>
 <body>
-  <h1>My lesson</h1>
-  <p><a href="/">Find more art</a></p>
+  <h1>My Parks</h1>
+  <p><a href="/">Find more parks</a></p>
 
-  {% if not artworks %}
-    <p>Nothing saved yet. Search for a place and click "Save to my lesson."</p>
+  {% if not parks %}
+    <p>Nothing saved yet. Search for a park and click "Save to my parks."</p>
   {% else %}
-    <p>{{ artworks|length }} artworks saved</p>
+    <p>{{ parks|length }} parks saved</p>
     <ul>
-    {% for art in artworks %}
+    {% for park in parks %}
       <li>
-        {% if art.image %}<img src="{{ art.image }}" alt="{{ art.title }}" width="120">{% endif %}
-        <a href="{{ art.link }}">{{ art.title }}</a>, {{ art.artist }}<br>
-        Made in {{ art.made_in }} ({{ art.date }})
+        {% if park.image %}<img src="{{ park.image }}" alt="{{ park.name }}" width="120">{% endif %}
+        <a href="{{ park.link }}">{{ park.name }}</a>, {{ park.location }}<br>
         <form action="/remove" method="post">
           <input type="hidden" name="link" value="{{ art.link }}">
           <button>Remove</button>
