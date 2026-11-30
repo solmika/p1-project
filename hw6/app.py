@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 import requests
-from flask import Flask, redirect, render_template, request
+from flask import Flask, json, redirect, render_template, request
 
 
 from api import parks_by_state, get_campgrounds, get_activities, get_weather, parks_by_code
@@ -77,12 +77,20 @@ def park_info():
         min_date=today.isoformat(),
         max_date=(today + timedelta(days=14)).isoformat())
 
+FILE = "parks.json"
+
 @app.route("/save", methods=["POST"])
 def save():
     park_code = request.form.get("parkCode", "").strip()
     if not park_code:
         return render_template("home.html", error="No park code provided.")
 
-    # Redirect to the park-info page with the park code and dates in the URL
-    return redirect(f"/park-info?parkCode={park_code}&start_date={start_date}&end_date={end_date}") 
+    if not os.path.exists(FILE):
+        saved_parks = []
+    else:
+        with open(FILE) as f:
+            saved_parks = json.load(f)
+
+
+    
     
