@@ -35,7 +35,7 @@ from datetime import date, timedelta   # add this at the TOP of app.py, with you
 def park_info():
     park_code = request.args.get("parkCode", "").strip()
 
-    # 1. Read the dates from the URL (right after park_code)
+    # 1.Read the dates from the URL (right after park_code)
     start_date = request.args.get("start_date", "").strip()
     end_date = request.args.get("end_date", "").strip()
 
