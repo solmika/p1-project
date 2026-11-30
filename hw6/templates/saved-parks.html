@@ -12,10 +12,9 @@
     <ul>
     {% for park in parks %}
       <li>
-        {% if park.image %}<img src="{{ park.image }}" alt="{{ park.name }}" width="120">{% endif %}
-        <a href="{{ park.link }}">{{ park.name }}</a>, {{ park.location }}<br>
+      {{ park.park_name }}</li>
         <form action="/remove" method="post">
-          <input type="hidden" name="link" value="{{ art.link }}">
+          <input type="hidden" name="parkCode" value="{{ park.parkCode }}">
           <button>Remove</button>
         </form>
       </li>

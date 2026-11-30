@@ -3,8 +3,8 @@ from dotenv import load_dotenv
 import requests
 from flask import Flask, json, redirect, render_template, request
 
-
 from api import parks_by_state, get_campgrounds, get_activities, get_weather, parks_by_code
+from parks import load_parks, add_to_parks, remove_from_parks
 
 load_dotenv()
 NPS_KEY = os.getenv("NPS_API_KEY")
@@ -77,43 +77,41 @@ def park_info():
         min_date=today.isoformat(),
         max_date=(today + timedelta(days=14)).isoformat())
 
-FILE = "parks.json"
+# FILE = "parks.json"
+
+# @app.route("/save", methods=["POST"])
+# def save():
+#     park_code = request.form.get("parkCode", "").strip()
+#     if not park_code:
+#         return render_template("home.html", error="No park code provided.")
+
+#     if not os.path.exists(FILE):
+#         saved_parks = []
+#     else:
+#         with open(FILE) as f:
+#             saved_parks = json.load(f)
+
+# if __name__ == "__main__":
+#     app.run(debug=True)
 
 @app.route("/save", methods=["POST"])
 def save():
     park_code = request.form.get("parkCode", "").strip()
-    if not park_code:
-        return render_template("home.html", error="No park code provided.")
-
-    if not os.path.exists(FILE):
-        saved_parks = []
-    else:
-        with open(FILE) as f:
-            saved_parks = json.load(f)
-
-<<<<<<< HEAD
-if __name__ == "__main__":
-    app.run(debug=True)
-
-=======
-@app.route("/save", methods=["POST"])
-def save():
-    art = {key: request.form.get(key, "") for key in ["title", "artist", "made_in", "date", "image", "link"]}
-    if art["link"]:
-        add_to_lesson(art)
-    return redirect("/lesson")                                # redirect, so a reload doesn't save twice
->>>>>>> a51b518db5a2ff45dc2ecdee9fac6144627f67e7
+    park_name = request.form.get("park_name", "").strip()
+    if park_code:
+        add_to_parks({"parkCode": park_code, "park_name": park_name})
+    return redirect("/saved-parks")
 
 
 @app.route("/remove", methods=["POST"])
 def remove():
-    remove_from_lesson(request.form.get("link", ""))
-    return redirect("/lesson")
+    remove_from_parks(request.form.get("parkCode", ""))
+    return redirect("/saved-parks")
 
 
-@app.route("/lesson")
-def lesson():
-    return render_template("lesson.html", artworks=load_lesson())
+@app.route("/saved-parks")
+def saved_parks():
+    return render_template("saved-parks.html", parks=load_parks())
 
 
 if __name__ == "__main__":

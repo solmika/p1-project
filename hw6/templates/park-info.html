@@ -6,15 +6,13 @@
   <title>{{ park_name }} | National Park Information</title>
 </head>
 <body>
-  <p><a href="/">Back to search</a> | <a href="/saved">Saved parks</a></p>
+  <p><a href="/">Back to search</a> | <a href="/saved-parks">Saved parks</a></p>
   <h1>{{ park_name or park_code }}</h1>
 
   <!-- Save button -->
-  <form action="/saved" method="post">
+  <form action="/saved-parks" method="post">
     <input type="hidden" name="parkCode" value="{{ park_code }}">
     <input type="hidden" name="park_name" value="{{ park_name }}">
-    <input type="hidden" name="start_date" value="{{ start_date or '' }}">
-    <input type="hidden" name="end_date" value="{{ end_date or '' }}">
     <button type="submit">Save this park</button>
   </form>
 
