@@ -4,6 +4,7 @@ A user can search for a national park by typing a state abbreviation, receiving 
 
 ## Video
 The main user flow works now: being able to search for a state and get park results, click on a park result, and then view the information on the park, including campground info, activities info, and being able to look up dates and receive weather info for those dates for that park. The user can also save a park and view the saved parks list.
+[Watch the video](recording.mov)
 
 
 ## What's Left for P3
