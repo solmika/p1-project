@@ -91,6 +91,9 @@ def save():
         with open(FILE) as f:
             saved_parks = json.load(f)
 
+if __name__ == "__main__":
+    app.run(debug=True)
+
 
     
     
