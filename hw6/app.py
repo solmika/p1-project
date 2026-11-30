@@ -80,9 +80,6 @@ def park_info():
 @app.route("/save", methods=["POST"])
 def save():
     park_code = request.form.get("parkCode", "").strip()
-    start_date = request.form.get("start_date", "").strip()
-    end_date = request.form.get("end_date", "").strip()
-
     if not park_code:
         return render_template("home.html", error="No park code provided.")
 
