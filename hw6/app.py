@@ -91,9 +91,32 @@ def save():
         with open(FILE) as f:
             saved_parks = json.load(f)
 
+<<<<<<< HEAD
 if __name__ == "__main__":
     app.run(debug=True)
 
+=======
+@app.route("/save", methods=["POST"])
+def save():
+    art = {key: request.form.get(key, "") for key in ["title", "artist", "made_in", "date", "image", "link"]}
+    if art["link"]:
+        add_to_lesson(art)
+    return redirect("/lesson")                                # redirect, so a reload doesn't save twice
+>>>>>>> a51b518db5a2ff45dc2ecdee9fac6144627f67e7
 
+
+@app.route("/remove", methods=["POST"])
+def remove():
+    remove_from_lesson(request.form.get("link", ""))
+    return redirect("/lesson")
+
+
+@app.route("/lesson")
+def lesson():
+    return render_template("lesson.html", artworks=load_lesson())
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
     
     
