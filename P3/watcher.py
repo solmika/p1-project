@@ -7,22 +7,20 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv()
-CHECK_EVERY_MINUTES = 60      # set to 1 while you test
-FROST_BELOW_C = 2
+CHECK_EVERY_MINUTES = 1
 STATE_FILE = "last_alert.json"
 
 
-def tonights_low():
-    response = requests.get(
-        "https://api.open-meteo.com/v1/forecast",
-        params={"latitude": 47.6553, "longitude": -122.3035,
-                "daily": "temperature_2m_min", "forecast_days": 2,
-                "timezone": "America/Los_Angeles"},
-        timeout=10,
-    )
+def park_alerts():
+    key = os.getenv("NPS_API_KEY")
+    park_code = requests.request.args.get("parkCode", "").strip()
+    fields = "category,title,description"
+    url = "https://developer.nps.gov/api/v1/alerts"
+    params = {"parkCode": park_code, "api_key": key, "fields": fields}
+    response = requests.get(url, params=params)
     response.raise_for_status()
-    return response.json()["daily"]["temperature_2m_min"][1]   # tomorrow's low = the coldest point tonight
 
+    return response.json()["data"]
 
 def already_alerted_today():
     try:
@@ -43,13 +41,13 @@ def send(message):
 
 def check_once():
     try:
-        low = tonights_low()
+        alerts = park_alerts()
     except requests.RequestException as error:
-        print("Couldn't get the forecast, will try next time:", error)   # don't crash
+        print("Couldn't get alerts, will try next time:", error)
         return
-    print(f"Tonight's low: {low} C")
-    if low < FROST_BELOW_C and not already_alerted_today():
-        send(f"Frost tonight ({low} C). Cover the seedlings!")
+    print(f"Tonight's alerts: {alerts}")
+    if alerts and not already_alerted_today():
+        send(f"Alerts: {alerts[0]['category']}\n{alerts[0]['title']}\n{alerts[0]['description']}")
         remember_alert()
 
 
