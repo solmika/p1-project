@@ -5,7 +5,8 @@
 3. Tests: 
 | # | Check | Pass or fail |
 |---|---|---|
-| 1 |empty input --> display a message|pass|
-| 2 |pytest: if form loads from "/" route --> form loads|pass|
-| 3 |pytest: enter abbreviated state name --> get results|pass|
-| 4 |pytest: if no results --> display a message|pass|
+| 1 |API down --> display a message|pass|
+| 2 |start and end date are chosen --> weather loads|pass|
+| 3 |pytest: if form loads from "/" route --> form loads|pass|
+| 4 |pytest: enter abbreviated state name --> get results|pass|
+| 5 |pytest: if no results --> display a message|pass|
