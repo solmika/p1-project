@@ -6,13 +6,13 @@
   <p><a href="/">Find more parks</a></p>
 
   {% if not parks %}
-    <p>Nothing saved yet. Search for a park and click "Save to my parks."</p>
+  <p>Nothing saved yet. Search for a park and click "Save to my parks."</p>
   {% else %}
     <p>{{ parks|length }} parks saved</p>
     <ul>
     {% for park in parks %}
       <li>
-      {{ park.park_name }}</li>
+        <a href="/park-info?parkCode={{ park.parkCode }}">{{ park.park_name }}</a>
         <form action="/remove" method="post">
           <input type="hidden" name="parkCode" value="{{ park.parkCode }}">
           <button>Remove</button>

@@ -5,6 +5,7 @@ from flask import Flask, json, redirect, render_template, request
 
 from api import parks_by_state, get_campgrounds, get_activities, get_weather, parks_by_code
 from parks import load_parks, add_to_parks, remove_from_parks
+from watcher import check_once
 
 load_dotenv()
 NPS_KEY = os.getenv("NPS_API_KEY")
@@ -98,6 +99,7 @@ def save():
     park_name = request.form.get("park_name", "").strip()
     if park_code:
         add_to_parks({"parkCode": park_code, "park_name": park_name})
+        check_once()
     return redirect("/saved-parks")
 
 
