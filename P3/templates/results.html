@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>National Park Information</title>
+</head>
+<body>
+  <h1>Results: {{ state }}</h1>
+  <p><a href="/">Back to search</a></p>
+  {% if parks %}
+    <ul>
+    {% for park in parks %}
+      <li>
+        <a href="/park-info?parkCode={{ park.parkCode }}">{{ park.fullName }}</a><br>
+        {{ park.description }}
+      </li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p>No parks found. Check the spelling or ensure that the state is in abbreviated form.</p>
+  {% endif %}
+</body>
+</html>
