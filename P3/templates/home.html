@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>National Park Information</title>
-</head>
-<body>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<body class ="home-page">
   <h1>National Park Information</h1>
   <p>Enter a state name in abbreviated form (e.g., "NY" for New York) and find a list of National Parks in that state.
      <a href="/saved-parks">Saved parks</a></p>
 
   <form action="/results">
     <label for="stateCode">Enter a state:</label>
-    <input id="stateCode" name="stateCode" value="{{ stateCode }}" placeholder="WA">
+    <input type="text" id="stateCode" name="stateCode" value="{{ stateCode }}" placeholder="WA">
     <button>Find parks</button>
   </form>
 
   {% if error %}
     <p role="alert" style="color: green;">{{ error }}</p>
   {% endif %}
+</body>
+</html>
