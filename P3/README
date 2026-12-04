@@ -1,17 +1,26 @@
-1. Who it's for: the specific group, and the problem they have
+1. Who it's for: the specific group, and the problem they have:
+This app is for park visitors who want to go camping or do other activities at a national park but want to be prepared for the weather conditions at the park or to visit the park during specific weather conditions. This web app will help them to find weather conditions at a specific national park on a specific day or days within the next 2 weeks. This enables visitors (hikers, campers, etc) to dress appropriately for the weather and plan accordingly in other ways (such as bringing appropriate camping gear). Our users will also be able to see alerts from the National Park Service regarding park closures, severe weather, and other hazards at the park being viewed.
 
-2. What they get: what your project gives them that they can't get from your sources in separate tabs, or from an app that already exists
+2. What they get: what your project gives them that they can't get from your sources in separate tabs, or from an app that already exists:
+They get to see campground and activity info at specific national parks of their choosing along with weather information for those parks during dates of their choosing within the next 2 weeks, all in one place on one page. In addition, they can see up-to-date alerts for the park on the same page as well.
 
-3. Design choices, and why: where it lives (web page, chat, email, a screen, something physical), when it acts, what it remembers, and what happens when things go wrong (the API is down, it finds nothing, the user makes a mistake)
+3. Design choices, and why: where it lives (web page, chat, email, a screen, something physical), when it acts, what it remembers, and what happens when things go wrong (the API is down, it finds nothing, the user makes a mistake):
 
-4. Technical choices, and why: your two outside resources, your depth item, and what you save in JSON
 
-5. How to run it: numbered steps from a fresh clone (with requirements.txt and .env.example in the repo). Deployed? Add the URL.
+4. Technical choices, and why: your two outside resources, your depth item, and what you save in JSON:
 
-6. What's hand-written vs. AI-generated: a one-sentence summary and a link to your P3/ai_use.md with more details.
+
+5. How to run it: numbered steps from a fresh clone (with requirements.txt and .env.example in the repo). Deployed? Add the URL.:
+
+
+6. What's hand-written vs. AI-generated: a one-sentence summary and a link to your P3/ai_use.md with more details.:
+
 
 7. Limitations and next steps: be honest; this is a sign you know your project, not a weakness.
 
+
 8. Limitations: 2–4 things it doesn't do well yet, and why. Think about: data (an API with gaps, rate limits, only one city), people (who it doesn't work for yet), and failures you know about but didn't fix. Example: "The trail API has no data outside Washington, so the app only works for local hikes."
 
+
 9. Next steps: the 2–3 changes you'd make next, most important first, and what each would fix. At least one should come from your testing with people. Example: "Testers didn't notice the save button, so we'd move it next to each result."
+
