@@ -8,6 +8,7 @@ They get to see campground and activity info at specific national parks of their
 
 
 4. Technical choices, and why: your two outside resources, your depth item, and what you save in JSON:
+Our two outside resources are National Park Service API and Opem_meteo API. The depth item is "acts over time" that runs Python on a timer. After user get to the perk-info page of the park they chose, they can see 
 
 
 5. How to run it: numbered steps from a fresh clone (with requirements.txt and .env.example in the repo). Deployed? Add the URL.:

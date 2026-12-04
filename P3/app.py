@@ -9,6 +9,7 @@ from parks import load_parks, add_to_parks, remove_from_parks
 load_dotenv()
 NPS_KEY = os.getenv("NPS_API_KEY")
 app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 @app.route("/")
 def home():
@@ -48,6 +49,14 @@ def park_info():
 
         campgrounds = get_campgrounds(park_code)
         activities = get_activities(park_code)
+#added alerts with AI code
+        alerts = []
+        try:
+            with open(os.path.join(BASE_DIR, "last_alert.json")) as f:
+                saved = json.load(f)
+                alerts = saved.get("park_codes", {}).get(park_code, [])
+        except FileNotFoundError:
+            pass
 
         # 2. Weather block (after campgrounds/activities, still inside the try)
         weather = None
@@ -60,7 +69,7 @@ def park_info():
                 return render_template("park-info.html", park_code=park_code, park_name=park_name,
                         campgrounds=campgrounds, activities=activities,
                         weather=weather, weather_error=weather_error,
-                        start_date=start_date, end_date=end_date,)
+                        alerts=alerts, start_date=start_date, end_date=end_date,)
                 
             else:
                 if weather is None:
@@ -68,7 +77,7 @@ def park_info():
                     return render_template("park-info.html",park_code=park_code, park_name=park_name,
                             campgrounds=campgrounds, activities=activities,
                             weather=weather, weather_error=weather_error,
-                            start_date=start_date, end_date=end_date,)
+                            alerts=alerts, start_date=start_date, end_date=end_date,)
 
     except requests.RequestException:
         return render_template("home.html", error="Something's down. Please try again in a few minutes.")
@@ -77,7 +86,7 @@ def park_info():
     today = date.today()
     return render_template("park-info.html",
         park_code=park_code, park_name=park_name,
-        campgrounds=campgrounds, activities=activities,
+        campgrounds=campgrounds, activities=activities, alerts=alerts,
         weather=weather, weather_error=weather_error,
         start_date=start_date, end_date=end_date,
         min_date=today.isoformat(),

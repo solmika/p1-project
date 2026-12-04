@@ -16,6 +16,23 @@
     <button type="submit">Save this park</button>
   </form>
 
+  <!-- Alerts -->
+  <section>
+    <h2>Alerts</h2>
+    {% if alerts %}
+      <ul>
+        {% for alert in alerts %}
+          <li>
+            <strong>[{{ alert.category }}] {{ alert.title }}</strong><br>
+            {{ alert.description }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No alerts for this park yet. Save this park to get updated alerts.</p>
+    {% endif %}
+  </section>
+
   <!-- Weather calendar -->
   <section>
     <h2>Weather</h2>
