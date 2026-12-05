@@ -1,20 +1,31 @@
 <!doctype html>
 <html lang="en">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>National Parks</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="parks-page">
+  <nav class="parks-nav">
+    <a href="/saved-parks">Saved Parks</a>
+  </nav>
 
-<body class ="home-page">
-  <h1>National Park Information</h1>
-  <p>Enter a state name in abbreviated form (e.g., "NY" for New York) and find a list of National Parks in that state.
-     <a href="/saved-parks">Saved parks</a></p>
+  <main class="parks-hero">
+    <h1 class="parks-title">National Parks</h1>
+    <p class="parks-instructions">Enter a state name in abbreviated form (e.g., "NY" for New York)</p>
 
-  <form action="/results">
-    <label for="stateCode">Enter a state:</label>
-    <input type="text" id="stateCode" name="stateCode" value="{{ stateCode }}" placeholder="WA">
-    <button>Find parks</button>
-  </form>
+    <img src="{{ url_for('static', filename='birds.png') }}" alt="Birds in flight" class="parks-art">
 
-  {% if error %}
-    <p role="alert" style="color: green;">{{ error }}</p>
-  {% endif %}
+    <form action="/results" class="parks-search">
+      <input type="text" id="stateCode" name="stateCode" value="{{ stateCode or '' }}" placeholder="WA" aria-label="Enter a state">
+      <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+      <p role="alert" class="parks-error">{{ error }}</p>
+    {% endif %}
+  </main>
 </body>
 </html>
+

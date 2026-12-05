@@ -1,76 +1,128 @@
-body.home-page {
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Italianno&display=swap");
+
+body.parks-page {
+  position: relative;
+  width: 1512px;
+  min-height: 982px;
   margin: 0;
-  min-height: 100vh;
+  background: #f0ede4;
+  color: #000;
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.parks-page * {
+  box-sizing: border-box;
+}
+
+.parks-nav {
+  position: absolute;
+  top: 13px;
+  left: 1357px;
+  z-index: 1;
+}
+
+.parks-nav a {
+  display: block;
+  color: inherit;
+  font-size: 33px;
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.parks-hero {
+  position: relative;
+  width: 1512px;
+  height: 982px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.parks-title,
+.parks-instructions {
+  position: absolute;
+  margin: 0;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.parks-title {
+  top: 225px;
+  left: 563px;
+  font-size: 80px;
+}
+
+.parks-instructions {
+  top: 329px;
+  left: 441px;
+  font-family: "Italianno", cursive;
+  font-size: 38px;
+}
+
+.parks-art {
+  position: absolute;
+  top: 434px;
+  left: 288px;
+  display: block;
+  width: 1002px;
+  height: 266px;
+}
+
+.parks-search {
+  position: absolute;
+  top: 635px;
+  left: 605px;
+  display: grid;
+  grid-template-columns: 261px 90.229px;
+  height: 39px;
+  margin: 0;
+}
+
+.parks-search input,
+.parks-search button {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: 400 23px/normal "Instrument Serif", Georgia, serif;
+}
+
+.parks-search input {
+  padding: 0 10px;
+  background: rgb(255 253.543 249.172);
+  box-shadow: inset 0 0 0 0.8px #000;
+}
+
+.parks-search button {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: #F5EDD4;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  text-align: center;
-  color: #1f3328;
-}
-
-.home-page h1 {
-  margin-top: 0;
-  margin-bottom: 14px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2.5rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #1f3328;
-}
-
-.home-page p {
-  font-size: 1.15rem;
-  max-width: 600px;
-  line-height: 1.5;
-  margin: 0 20px;
-}
-
-.home-page a {
-  color: #1b4332;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-/* Normal horizontal search bar pushed further down */
-.home-page form {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 40px;
-}
-
-.home-page label {
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.home-page input[type="text"] {
-  width: 140px;
-  padding: 9px 12px;
-  font-size: 1rem;
-  text-align: center;
-  background-color: #fff6f8;
-  border: 1.5px solid #556b5d;
-  border-radius: 6px;
-}
-
-.home-page button {
-  padding: 10px 20px;
-  font-size: 1rem;
-  font-weight: 600;
-  background-color: #1f3328;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
+  align-items: flex-start;
+  padding: 3px 0 0 18px;
+  background: rgb(193.908 190.606 180.7);
+  box-shadow: inset 0 0 0 0.5px #000;
   cursor: pointer;
 }
 
-.home-page button:hover {
-  background-color: #2d4a3a;
+.parks-page :is(a, input, button):focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.parks-error {
+  position: absolute;
+  top: 690px;          /* search bar top (635) + height (39) + 16px gap */
+  left: 405px;         /* centered under the search bar */
+  width: 751px;
+  margin: 0;
+  z-index: 1;
+  text-align: center;
+  font-size: 30px;
+  font-family: "Italianno", cursive;
+  line-height: normal;
+  color: #000000;
 }
 
