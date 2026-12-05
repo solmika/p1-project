@@ -8,10 +8,12 @@ They get to see campground and activity info at specific national parks of their
 
 
 4. Technical choices, and why: your two outside resources, your depth item, and what you save in JSON:
-Our two outside resources are National Park Service API and Opem_meteo API. The depth item is "acts over time" that runs Python on a timer. After user get to the perk-info page of the park they chose, they can see 
+Our two outside resources are National Park Service API and Open Meteo API. The depth item is "acts over time" that runs Python on a timer, saving alert information into a json file (alerts.json). After the user gets to the park-info page of the park they chose, they can see alerts, campground info, and things to do for that park as well as being able to select a start date and and end date within the next two weeks and then view weather information for that park for those dates. The user can also save the park itself, viewable in a saved parks page, the info for which is stored in a json file (parks.json).
 
 
-5. How to run it: numbered steps from a fresh clone (with requirements.txt and .env.example in the repo). Deployed? Add the URL.:
+5. How to run it: numbered steps from a fresh clone (with requirements.txt and .env.example in the repo).
+python -m flask run --debug
+http://127.0.0.1:5000
 
 
 6. What's hand-written vs. AI-generated: a one-sentence summary and a link to your P3/ai_use.md with more details.:
