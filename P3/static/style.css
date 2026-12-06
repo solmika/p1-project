@@ -2,10 +2,10 @@
 
 body.parks-page {
   position: relative;
-  width: 1512px;
-  min-height: 982px;
+  width: 1440px;
+  min-height: 1024px;
   margin: 0;
-  background: #f0ede4;
+  background: #D4DEC3;
   color: #000;
   font-family: "Instrument Serif", Georgia, serif;
 }
@@ -32,8 +32,8 @@ body.parks-page {
 
 .parks-hero {
   position: relative;
-  width: 1512px;
-  height: 982px;
+  width: 1440px;
+  height: 1024px;
   overflow: hidden;
   text-align: left;
 }

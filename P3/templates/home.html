@@ -15,7 +15,7 @@
     <h1 class="parks-title">National Parks</h1>
     <p class="parks-instructions">Enter a state name in abbreviated form (e.g., "NY" for New York)</p>
 
-    <img src="{{ url_for('static', filename='birds.png') }}" alt="Birds in flight" class="parks-art">
+    <img src="{{ url_for('static', filename='birds1.png') }}" alt="Birds in flight" class="parks-art">
 
     <form action="/results" class="parks-search">
       <input type="text" id="stateCode" name="stateCode" value="{{ stateCode or '' }}" placeholder="WA" aria-label="Enter a state">
