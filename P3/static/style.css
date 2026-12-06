@@ -216,12 +216,24 @@ body {
 }
 
 .park-page {
+  position: relative;   /* add this line inside your existing .park-page rule */
   max-width: 1440px;
   min-height: 100vh;
   margin-inline: auto;
   padding: 92px 30px 48px 110px;
 }
 
+.park-nav {
+  position: absolute;
+  top: 10px;
+  left: -22px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.park-nav a {
+  color: #000;
+} 
 .park-header {
   margin-inline-start: -80px;
   text-align: center;
@@ -245,22 +257,21 @@ body {
 }
 
 .save-park {
-  width: min(100%, 313px);
-  min-height: 63px;
-  font-size: 30px;
+  min-width: 240px;     /* was 313px */
+  height: 50px;         /* was 63px */
+  padding: 0 18px;      /* was 0 24px */
+  font-size: 24px;      /* was 30px */
 }
 
 .park-columns {
   display: grid;
-  grid-template-columns: minmax(0, 453fr) minmax(0, 69fr)
-                         minmax(0, 323fr) minmax(0, 455fr);
+  grid-template-columns: 453px 323px 290px;
+  column-gap: 56px;
+  justify-content: center;
   align-items: start;
-  margin-top: 35px;
+  margin-top: 34px;
+  transform: translateX(-30px);
 }
-
-.campgrounds { grid-column: 1; }
-.activities  { grid-column: 3; padding-top: 3px; }
-.weather     { grid-column: 4; padding-top: 12px; }
 
 .park-columns h2 {
   margin: 0;
@@ -302,12 +313,9 @@ body {
   list-style: none;
 }
 
+/* ---- weather ---- */
 .weather {
   text-align: center;
-}
-
-.weather h2 {
-  line-height: 1.04;
 }
 
 .weather-form {
@@ -316,39 +324,71 @@ body {
   gap: 13px;
 }
 
-.weather-date {
-  width: min(100%, 290px);
-  min-height: 61px;
-  padding: 8px 12px;
+/* yellow-green box: label + date picker on one line */
+.weather-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 290px;
+  height: 61px;
+  padding: 0 10px;
   border: 1px solid var(--ink);
-  border-radius: 0;
   background: var(--panel);
-  color: inherit;
-  font: inherit;
-  text-align: center;
+  font-size: 22px;
+  white-space: nowrap;
 }
 
-.weather-date::placeholder {
-  color: var(--ink);
-  opacity: 1;
+.weather-date {
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 23px;
 }
 
 .show-weather {
   min-width: 184px;
-  min-height: 47px;
+  height: 47px;
   margin-top: 2px;
 }
 
 .weather-note {
-  margin: 19px auto 0;
-  max-width: 455px;
-  font: 400 37px / 1.24 var(--script);
+  margin: 19px 0 0;
+  font: 400 37px / 46px var(--script);
 }
 
-.park-button:focus-visible,
-.weather-date:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+.weather-error {
+  margin: 19px 0 0;
+  font-size: 22px;
+}
+
+/* forecast: same yellow-green box, left-aligned text */
+.forecast {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.weather-day {
+  padding: 14px 18px 16px;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+  text-align: left;
+}
+
+.weather-day h3 {
+  margin: 0;
+  font: 400 30px / 38px var(--serif);
+}
+
+.weather-day p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 31px;
 }
 
 @media (max-width: 1050px) {

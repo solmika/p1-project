@@ -91,16 +91,18 @@
 
         {% if weather_error %}
           <p class="weather-error">{{ weather_error }}</p>
-        {% elif weather %}
-          {% for day in weather %}
-            <div class="weather-day">
-              <h3>{{ day.date }}</h3>
-              <p>High {{ day.max_temp }} °F / Low {{ day.min_temp }} °F</p>
-              <p>UV index: {{ day.uv_index }}</p>
-              <p>Max wind: {{ day.wind }} mph</p>
-              <p>Chance of precipitation: {{ day.precip }}%</p>
-            </div>
-          {% endfor %}
+                {% elif weather %}
+          <div class="forecast">
+            {% for day in weather %}
+              <div class="weather-day">
+                <h3>{{ day.date }}</h3>
+                <p>High: {{ day.max_temp }} F / Low: {{ day.min_temp }} F</p>
+                <p>UV index: {{ day.uv_index }}</p>
+                <p>Max wind: {{ day.wind }} mph</p>
+                <p>Chance of precipitation: {{ day.precip }}%</p>
+              </div>
+            {% endfor %}
+          </div>
         {% else %}
           <p class="weather-note">Pick a start and end date (within the next 2 weeks) to see the forecast.</p>
         {% endif %}
