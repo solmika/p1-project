@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Italianno&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Italianno&display=swap");
 
 body.parks-page {
   position: relative;
@@ -114,8 +114,8 @@ body.parks-page {
 
 .parks-error {
   position: absolute;
-  top: 690px;          /* search bar top (635) + height (39) + 16px gap */
-  left: 405px;         /* centered under the search bar */
+  top: 690px;
+  left: 405px;
   width: 751px;
   margin: 0;
   z-index: 1;
@@ -124,5 +124,72 @@ body.parks-page {
   font-family: "Italianno", cursive;
   line-height: normal;
   color: #000000;
+}
+
+/* result page design */
+
+body.results-page {
+  margin: 0;
+  background: #d4dec3;
+}
+
+.results {
+  box-sizing: border-box;
+  margin: 16px;
+  min-height: calc(100vh - 32px);
+  padding: 40px 7.5% 60px;
+  background: #d4dec3;
+  color: #000;
+  font-family: "Instrument Serif", Georgia, serif;
+  line-height: 1.3;
+}
+
+.results__back {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  color: inherit;
+  font-size: 22px;
+}
+
+.results__title {
+  margin: 0 0 56px;
+  font-size: 64px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.results__item {
+  margin: 0 0 44px;
+}
+
+.results__heading {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.results__heading::before {
+  content: "•";
+  margin-right: 8px;
+}
+
+.results__link {
+  color: inherit;
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.results__description {
+  margin: 0;
+  padding-left: 60px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.results__empty {
+  font-size: 25px;
+  text-align: center;
 }
 

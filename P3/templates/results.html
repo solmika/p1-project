@@ -3,21 +3,25 @@
 <head>
   <meta charset="utf-8">
   <title>National Park Information</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-  <h1>Results: {{ state }}</h1>
-  <p><a href="/">Back to search</a></p>
-  {% if parks %}
-    <ul>
-    {% for park in parks %}
-      <li>
-        <a href="/park-info?parkCode={{ park.parkCode }}">{{ park.fullName }}</a><br>
-        {{ park.description }}
-      </li>
-    {% endfor %}
-    </ul>
-  {% else %}
-    <p>No parks found. Check the spelling or ensure that the state is in abbreviated form.</p>
-  {% endif %}
+<body class="results-page">
+  <main class="results">
+    <a class="results__back" href="/">Back to search</a>
+    <h1 class="results__title">Results: {{ state }}</h1>
+
+    {% if parks %}
+      {% for park in parks %}
+        <article class="results__item">
+          <h2 class="results__heading">
+            <a class="results__link" href="/park-info?parkCode={{ park.parkCode }}">{{ park.fullName }}</a>
+          </h2>
+          <p class="results__description">{{ park.description }}</p>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="results__empty">No parks found. Check the spelling or ensure that the state is in abbreviated form.</p>
+    {% endif %}
+  </main>
 </body>
 </html>

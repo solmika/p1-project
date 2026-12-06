@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>My parks: saved National Parks</title></head>
-<body>
+<head><meta charset="utf-8"><title>My parks: saved National Parks</title><meta http-equiv="refresh" content="60"></head>
   <h1>My Parks</h1>
   <p><a href="/">Find more parks</a></p>
 
@@ -13,6 +12,18 @@
     {% for park in parks %}
       <li>
         <a href="/park-info?parkCode={{ park.parkCode }}">{{ park.park_name }}</a>
+
+        {% if park.alerts %}
+          <ul>
+            {% for alert in park.alerts %}
+              <li><strong>{{ alert.category }}:</strong> {{ alert.title }}
+                <p>{{ alert.description }}</p></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No current alerts.</p>
+        {% endif %}
+
         <form action="/remove" method="post">
           <input type="hidden" name="parkCode" value="{{ park.parkCode }}">
           <button>Remove</button>

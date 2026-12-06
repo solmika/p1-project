@@ -9,36 +9,26 @@
   <p><a href="/">Back to search</a> | <a href="/saved-parks">Saved parks</a></p>
   <h1>{{ park_name or park_code }}</h1>
 
-  <!-- Save button -->
-  <form action="/save" method="post">
-    <input type="hidden" name="parkCode" value="{{ park_code }}">
-    <input type="hidden" name="park_name" value="{{ park_name }}">
-    <button type="submit">Save this park</button>
-  </form>
-
-  <!-- Alerts -->
-  <section>
-    <h2>Alerts</h2>
-    {% if alerts %}
-      <ul>
-        {% for alert in alerts %}
-          <li>
-            <strong>[{{ alert.category }}] {{ alert.title }}</strong><br>
-            {{ alert.description }}
-          </li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p>No alerts for this park yet. Save this park to get updated alerts.</p>
-    {% endif %}
-  </section>
+  <!-- Save / unsave -->
+  {% if is_saved %}
+    <p>✓ Saved. View alerts for this park on your <a href="/saved-parks">Saved parks</a> page.</p>
+    <form action="/remove" method="post">
+      <input type="hidden" name="parkCode" value="{{ park_code }}">
+      <button type="submit">Unsave this park</button>
+    </form>
+  {% else %}
+    <form action="/save" method="post">
+      <input type="hidden" name="parkCode" value="{{ park_code }}">
+      <input type="hidden" name="park_name" value="{{ park_name }}">
+      <button type="submit">Save this park to get alert updates</button>
+    </form>
+  {% endif %}
 
   <!-- Weather calendar -->
   <section>
     <h2>Weather</h2>
     <form action="/park-info" method="get">
       <input type="hidden" name="parkCode" value="{{ park_code }}">
-      <input type="hidden" name="name" value="{{ park_name }}">
       <label>Start date
         <input type="date" name="start_date" min="{{ min_date }}" max="{{ max_date }}"
                value="{{ start_date or '' }}" required>
