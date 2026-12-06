@@ -2,5 +2,9 @@
   {
     "parkCode": "lecl",
     "park_name": "Lewis & Clark National Historic Trail"
+  },
+  {
+    "parkCode": "acad",
+    "park_name": "Acadia National Park"
   }
 ]

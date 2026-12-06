@@ -10,7 +10,7 @@ Our app will provide visitors, hikers, and campers with park and weather informa
 
 - **Where it lives:** a web page on the national park visitor's laptop, because they plan their trip ahead of time at home.
 - **When it acts:** when the national park visitor searches. Alerts appear after a result is selected.
-- **What it remembers:** the national park visitor's saved park list (`parks.json`), so they can come back to it while planning, and the alerts that it looks up on a timer (`alerts.json`).
+- **What it remembers:** the national park visitor's saved park list (`parks.json`), so they can come back to it while planning, and the alerts that it looks up on a timer (`last_alert.json`).
 - **What happens when things go wrong:**
   - The user hits enter when the search field is empty: "Type a state (in abbreviated form) to search."
   - The state doesn't exist or is misspelled: "We couldn't find parks in ... . Check the spelling or ensure that the state is in abbreviated form."
@@ -21,7 +21,7 @@ Our app will provide visitors, hikers, and campers with park and weather informa
 
 - **NPS (National Park Service) API:** gets a list of parks from the state that the national park visitor types into the search bar. Gets campground information, things to do, and alerts for the park that the  national park visitor selects. Gives the weather API location information.
 - **Open Meteo API:** finds weather information at the park location that the  national park visitor selected and for the dates they selected. Weather information included: temperature highs and lows (`temperature_2m_max` and `temperature_2m_min`), UV index (`uv_index_max`), max wind speed (`wind_speed_10m_max`), and chance of precipitation (`precipitation_probability_max`).
-- **Saved data:** two JSON files, one the national park visitor's saved park list (`parks.json`), so they can come back to it while planning, and one the alerts that it looks up on a timer (`alerts.json`).
+- **Saved data:** two JSON files, one the national park visitor's saved park list (`parks.json`), so they can come back to it while planning, and one the alerts that it looks up on a timer (`last_alert.json`).
 - API key needed for NPS API, so there's an `.env.example` file that someone cloning the repo needs to acquire an API key for at https://www.nps.gov/subjects/developer/get-started.htm and put it in an `.env` file, assigning the key to the variable `NPS_API_KEY`.
 
 ## 5. How to run it
@@ -39,7 +39,7 @@ Our app will provide visitors, hikers, and campers with park and weather informa
 For hw6: We used Claude-generated AI for park-info.html. The park_info() function in the /park-info route and get_weather() in api.py were also written with some AI help. We also used Copilot suggestions for some functions, primarily those in parks.py. These are detailed in `hw6/ai_use.md`.
 Since hw6: we used AI to help us impliment visual design choices and with adapting the timer code from Canvas. `P3/ai_use.md`.
 
-## 7. Limitations and next steps: be honest; this is a sign you know your project, not a weakness. 2–4 things it doesn't do well yet, and why. Think about: data (an API with gaps, rate limits, only one city), people (who it doesn't work for yet), and failures you know about but didn't fix. Example: "The trail API has no data outside Washington, so the app only works for local hikes."
+## 7. Limitations: be honest; this is a sign you know your project, not a weakness. 2–4 things it doesn't do well yet, and why. Think about: data (an API with gaps, rate limits, only one city), people (who it doesn't work for yet), and failures you know about but didn't fix. Example: "The trail API has no data outside Washington, so the app only works for local hikes."
 
 
 
