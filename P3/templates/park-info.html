@@ -4,97 +4,109 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ park_name }} | National Park Information</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-  <p><a href="/">Back to search</a> | <a href="/saved-parks">Saved parks</a></p>
-  <h1>{{ park_name or park_code }}</h1>
+<body class="park-body">
+  <main class="park-page">
 
-  <!-- Save / unsave -->
-  {% if is_saved %}
-    <p>✓ Saved. View alerts for this park on your <a href="/saved-parks">Saved parks</a> page.</p>
-    <form action="/remove" method="post">
-      <input type="hidden" name="parkCode" value="{{ park_code }}">
-      <button type="submit">Unsave this park</button>
-    </form>
-  {% else %}
-    <form action="/save" method="post">
-      <input type="hidden" name="parkCode" value="{{ park_code }}">
-      <input type="hidden" name="park_name" value="{{ park_name }}">
-      <button type="submit">Save this park to get alert updates</button>
-    </form>
-  {% endif %}
+    <nav class="park-nav">
+      <a href="/">Back to search</a> | <a href="/saved-parks">Saved parks</a>
+    </nav>
 
-  <!-- Weather calendar -->
-  <section>
-    <h2>Weather</h2>
-    <form action="/park-info" method="get">
-      <input type="hidden" name="parkCode" value="{{ park_code }}">
-      <label>Start date
-        <input type="date" name="start_date" min="{{ min_date }}" max="{{ max_date }}"
-               value="{{ start_date or '' }}" required>
-      </label>
-      <label>End date
-        <input type="date" name="end_date" min="{{ min_date }}" max="{{ max_date }}"
-               value="{{ end_date or '' }}" required>
-      </label>
-      <button type="submit">Show weather</button>
-    </form>
+    <header class="park-header">
+      <h1>{{ park_name or park_code }}</h1>
 
-    {% if weather_error %}
-      <p class="error">{{ weather_error }}</p>
-    {% elif weather %}
-      {% for day in weather %}
-        <div>
-          <h3>{{ day.date }}</h3>
-          <p>High: {{ day.max_temp }} °F / Low: {{ day.min_temp }} °F</p>
-          <p>UV index: {{ day.uv_index }}</p>
-          <p>Max wind: {{ day.wind }} mph</p>
-          <p>Chance of precipitation: {{ day.precip }}%</p>
+      {% if is_saved %}
+        <p class="park-saved">✓ Saved. See alerts on your <a href="/saved-parks">Saved parks</a> page.</p>
+        <form action="/remove" method="post">
+          <input type="hidden" name="parkCode" value="{{ park_code }}">
+          <button class="park-button save-park" type="submit">Unsave this park</button>
+        </form>
+      {% else %}
+        <form action="/save" method="post">
+          <input type="hidden" name="parkCode" value="{{ park_code }}">
+          <input type="hidden" name="park_name" value="{{ park_name }}">
+          <button class="park-button save-park" type="submit">Save this park to see alerts</button>
+        </form>
+      {% endif %}
+    </header>
+
+    <div class="park-columns">
+
+      <section class="campgrounds">
+        <h2>Campgrounds</h2>
+        <div class="park-panel">
+          {% if campgrounds %}
+            <ul>
+              {% for c in campgrounds %}
+                <li>
+                  {{ c.name }}
+                  <p>{{ c.description }}</p>
+                  {% if c.reservationUrl %}
+                    <p><a href="{{ c.reservationUrl }}">Reservation info</a></p>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No campgrounds listed for this park.</p>
+          {% endif %}
         </div>
-      {% endfor %}
-    {% else %}
-      <p>Pick a start and end date (within the next 2 weeks) to see the forecast.</p>
-    {% endif %}
-  </section>
+      </section>
 
-  <!-- Campgrounds -->
-  <section>
-    <h2>Campgrounds</h2>
-    {% if campgrounds %}
-      <ul>
-        {% for c in campgrounds %}
-          <li>
-            <strong>{{ c.name }}</strong><br>
-            {{ c.description }}
-            {% if c.reservationUrl %}
-              <br><a href="{{ c.reservationUrl }}">Reservation info</a>
-            {% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p>No campgrounds listed for this park.</p>
-    {% endif %}
-  </section>
+      <section class="activities">
+        <h2>Things to do</h2>
+        <div class="park-panel">
+          {% if activities %}
+            <ul>
+              {% for a in activities %}
+                <li>{{ a.name }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No activities listed for this park.</p>
+          {% endif %}
+        </div>
+      </section>
 
-  <!-- Things to do -->
-  <section>
-    <h2>Things to do</h2>
-    {% if activities %}
-      <ul>
-        {% for a in activities %}
-          <li>
-            <strong>{{ a.name }}</strong><br>
-            {{ a.shortDescription }}
-            {% if a.locationDescription %}
-              <br><em>Location: {{ a.locationDescription }}</em>
-            {% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p>No activities listed for this park.</p>
-    {% endif %}
-  </section>
+      <section class="weather">
+        <h2>Weather</h2>
+        <form class="weather-form" action="/park-info" method="get">
+          <input type="hidden" name="parkCode" value="{{ park_code }}">
+
+          <label class="weather-field">Start date:
+            <input class="weather-date" type="date" name="start_date"
+                   min="{{ min_date }}" max="{{ max_date }}"
+                   value="{{ start_date or '' }}" required>
+          </label>
+
+          <label class="weather-field">End date:
+            <input class="weather-date" type="date" name="end_date"
+                   min="{{ min_date }}" max="{{ max_date }}"
+                   value="{{ end_date or '' }}" required>
+          </label>
+
+          <button class="park-button show-weather" type="submit">Show weather</button>
+        </form>
+
+        {% if weather_error %}
+          <p class="weather-error">{{ weather_error }}</p>
+        {% elif weather %}
+          {% for day in weather %}
+            <div class="weather-day">
+              <h3>{{ day.date }}</h3>
+              <p>High {{ day.max_temp }} °F / Low {{ day.min_temp }} °F</p>
+              <p>UV index: {{ day.uv_index }}</p>
+              <p>Max wind: {{ day.wind }} mph</p>
+              <p>Chance of precipitation: {{ day.precip }}%</p>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="weather-note">Pick a start and end date (within the next 2 weeks) to see the forecast.</p>
+        {% endif %}
+      </section>
+
+    </div>
+  </main>
 </body>
 </html>

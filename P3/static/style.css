@@ -193,3 +193,189 @@ body.results-page {
   text-align: center;
 }
 
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Italianno&display=swap");
+
+:root {
+  --sage: #d4dec3;
+  --panel: #f1f3d8;
+  --button: #b2be9e;
+  --ink: #000;
+  --serif: "Instrument Serif", Georgia, serif;
+  --script: "Italianno", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sage);
+  color: var(--ink);
+  font: 25px / 1.32 var(--serif);
+}
+
+.park-page {
+  max-width: 1440px;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: 92px 30px 48px 110px;
+}
+
+.park-header {
+  margin-inline-start: -80px;
+  text-align: center;
+}
+
+.park-header h1 {
+  margin: 0 0 36px;
+  font: 400 clamp(40px, 5vw, 60px) / 1.33 var(--serif);
+}
+
+.park-button {
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: var(--button);
+  color: inherit;
+  font: 400 27px / 1.1 var(--serif);
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.save-park {
+  width: min(100%, 313px);
+  min-height: 63px;
+  font-size: 30px;
+}
+
+.park-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 453fr) minmax(0, 69fr)
+                         minmax(0, 323fr) minmax(0, 455fr);
+  align-items: start;
+  margin-top: 35px;
+}
+
+.campgrounds { grid-column: 1; }
+.activities  { grid-column: 3; padding-top: 3px; }
+.weather     { grid-column: 4; padding-top: 12px; }
+
+.park-columns h2 {
+  margin: 0;
+  text-align: center;
+  font: 400 50px / 1.22 var(--script);
+}
+
+.park-panel {
+  background: var(--panel);
+  border: 1px solid var(--ink);
+}
+
+.campgrounds .park-panel {
+  min-height: 734px;
+  padding: 24px 25px 28px 35px;
+}
+
+.campgrounds ul,
+.campgrounds p {
+  margin: 0;
+}
+
+.campgrounds ul {
+  padding: 0;
+}
+
+.campgrounds li + li {
+  margin-top: 28px;
+}
+
+.activities .park-panel {
+  min-height: 753px;
+  padding: 15px 29px 28px;
+}
+
+.activities ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weather {
+  text-align: center;
+}
+
+.weather h2 {
+  line-height: 1.04;
+}
+
+.weather-form {
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+}
+
+.weather-date {
+  width: min(100%, 290px);
+  min-height: 61px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+.weather-date::placeholder {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.show-weather {
+  min-width: 184px;
+  min-height: 47px;
+  margin-top: 2px;
+}
+
+.weather-note {
+  margin: 19px auto 0;
+  max-width: 455px;
+  font: 400 37px / 1.24 var(--script);
+}
+
+.park-button:focus-visible,
+.weather-date:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+  .park-page {
+    padding: 56px 24px 48px;
+  }
+
+  .park-header {
+    margin-inline-start: 0;
+  }
+
+  .park-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .campgrounds,
+  .activities,
+  .weather {
+    grid-column: 1;
+    padding-top: 0;
+  }
+
+  .campgrounds .park-panel,
+  .activities .park-panel {
+    min-height: 0;
+  }
+}
