@@ -364,7 +364,6 @@ body {
   margin: 19px 0 0;
   font-size: 22px;
 }
-
 /* forecast: same yellow-green box, left-aligned text */
 .forecast {
   display: grid;
