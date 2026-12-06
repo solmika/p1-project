@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-05",
+  "park_codes": {
+    "alca": [
+      {
+        "id": "92C2F3DD-61FC-472F-9653-AD0CBB3EF3C5",
+        "url": "https://www.nps.gov/alca/alcatraz-historic-preservation-projects.htm",
+        "title": "Hospital Wing, Dining Hall, Shower Room Closed for Rehabilitation Project",
+        "parkCode": "alca",
+        "description": "Until approximately 2028, a portion of the cell house will be closed to visitors for important historic preservation work. We apologize for any inconvenience. Learn more at about Alcatraz Historic Preservation Projects using link below.",
+        "category": "Information",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2026-12-04 00:00:00.0"
+      },
+      {
+        "id": "6193845F-683B-49B4-901B-FC5403A53D30",
+        "url": "https://www.nps.gov/goga/learn/news/larceny-from-autos-at-ggnra.htm",
+        "title": "Auto-Theft Warning - Only Bring What You Need to the Park",
+        "parkCode": "alca",
+        "description": "You can help prevent vehicle break-ins in parking lots. Before leaving your car to catch the ferry: 1) Remove all valuables, 2) Lock your doors. 3) Take your wallets, purses, backpacks, keys, key fobs, cell phones, and electronics with you. Read article for more details.",
+        "category": "Caution",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2026-08-24 00:00:00.0"
+      }
+    ],
+    "buov": [],
+    "ebla": [],
+    "olym": [
+      {
+        "id": "FE963F83-7403-4CD0-B1A2-1E2C7073DA52",
+        "url": "",
+        "title": "Hurricane Ridge Road Status - Saturday 12/5",
+        "parkCode": "olym",
+        "description": "Hurricane Ridge Road will open at 9:00 am. All vehicles must carry tire chains. The road will close to uphill traffic at 4:00 pm. All vehicles must be below the Heart o' the Hills gate by 5:00 pm. The ski, tubing, and sledding areas are closed. There is no potable water at Hurricane Ridge.",
+        "category": "Information",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2026-12-05 00:00:00.0"
+      },
+      {
+        "id": "D5D02A9E-12C2-4874-A9E8-47111DE0BF72",
+        "url": "",
+        "title": "Rialto Beach Closed to Vehicle Access - Mora Road Closed to Vehicles at Mora Ranger Station",
+        "parkCode": "olym",
+        "description": "Mora Road, which is used to reach Rialto Beach, is closed to vehicles beyond Mora Campground. Call 360-565-3131 for updated road and weather information.",
+        "category": "Caution",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2026-12-04 00:00:00.0"
+      },
+      {
+        "id": "BD0ECF54-649B-46A7-A9B1-3C185F62D8E1",
+        "url": "https://www.nps.gov/olym/learn/news/bat-tests-positive-for-rabies-at-olympic-national-park.htm",
+        "title": "Bat Tests Positive for Rabies, Visitors Urged to Report Potential Contact",
+        "parkCode": "olym",
+        "description": "A rabid bat was found at Olympic National Park near Staircase Bridge on August 9th. At approximately 2 p.m., the bat swooped down onto an unidentified woman and was temporarily caught in her hair. This individual is at risk for rabies and should seek healthcare immediately, as well as contact the Mason County Health Department at 360-427-9670, ext. 405. More at the link.",
+        "category": "Caution",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2026-10-28 00:00:00.0"
+      },
+      {
+        "id": "CCD04DE7-0A8B-4543-8AB9-0903011C828B",
+        "url": "https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9442396",
+        "title": "Visitors to Rialto, Ruby Beach & Coastal Areas Cautioned Due to High Tides",
+        "parkCode": "olym",
+        "description": "Fall brings higher high tides, which can be dangerous and will cover some coastal routes completely. Always consult a tide chart and map. Be wary of sneaker waves and beach logs, which tides can move unexpectedly.",
+        "category": "Caution",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2026-10-26 00:00:00.0"
+      }
+    ],
+    "camo": [
+      {
+        "id": "ACBFB7C2-D0DE-4A76-B866-BA943D4B0948",
+        "url": "",
+        "title": "No Hunting Allowed in Castle Mountains National Monument",
+        "parkCode": "camo",
+        "description": "Hunting is illegal in Castle Mountains National Monument",
+        "category": "Information",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2025-02-19 19:37:21.0"
+      },
+      {
+        "id": "B937BD7A-FF28-45B7-81A8-ADD1BB568927",
+        "url": "",
+        "title": "Most Monument Roads Require Heavy Duty 4WD Vehicle to Travel Safely",
+        "parkCode": "camo",
+        "description": "Breaking down in the remote monument can be a life-threatening emergency. Most roads require a well-equipped, heavy-duty 4WD vehicle to travel. 2WD high clearance vehicles must use Walking Box Ranch Rd for entry and exit. No Visitor Facilities Available.",
+        "category": "Caution",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2025-02-19 19:34:02.0"
+      }
+    ],
+    "lecl": [],
+    "laro": [
+      {
+        "id": "645C6CB6-375E-4B12-9284-CAAC1EDFBA0D",
+        "url": "",
+        "title": "Hawk Creek Area Open to the Public",
+        "parkCode": "laro",
+        "description": "The Hawk Creek Area (road, boat launch, campground, and waterway) is now open to the public after a road improvement and stabilization project. Campground reservations are open through November 30, 2026, then closes for the regular winter season closure.",
+        "category": "Information",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2026-11-12 00:00:00.0"
+      },
+      {
+        "id": "6D8DE5DB-9791-4FA6-9E6C-CB400FA2FF06",
+        "url": "https://www.nps.gov/laro/learn/news/fall-2026-prescribed-fire-burning-notice.htm",
+        "title": "Fall 2026 Prescribed Fire Notice at Lake Roosevelt",
+        "parkCode": "laro",
+        "description": "Lake Roosevelt National Recreation Area may implement the following prescribed burn during fall 2026.",
+        "category": "Caution",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2026-10-06 00:00:00.0"
+      },
+      {
+        "id": "D8127C6D-4344-4CBD-B6ED-A4BA8C6FD630",
+        "url": "",
+        "title": "Fort Spokane boat launch & day use open; Campground open with some closures",
+        "parkCode": "laro",
+        "description": "Fort Spokane Campground has re-opened to the public with minimal closures as of 8/14/2026. Sites 39, 40, 41, 50, and walk-in sites 64-68 will remain closed for the foreseeable future due to fire damage and hazard trees. Caution tape and closure signs have been posted for visitor safety. Please remain in open areas of the campground only. The Fort Spokane day use area and boat launch remain open. Please continue to use caution throughout these areas.",
+        "category": "Park Closure",
+        "relatedRoadEvents": [],
+        "lastIndexedDate": "2026-08-14 00:00:00.0"
+      }
+    ]
+  }
+}

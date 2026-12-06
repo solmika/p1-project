@@ -1,6 +1,30 @@
 [
   {
+    "parkCode": "alca",
+    "park_name": "Alcatraz Island"
+  },
+  {
+    "parkCode": "buov",
+    "park_name": "Butterfield Overland National Historic Trail"
+  },
+  {
+    "parkCode": "ebla",
+    "park_name": "Ebey's Landing National Historical Reserve"
+  },
+  {
+    "parkCode": "olym",
+    "park_name": "Olympic National Park"
+  },
+  {
+    "parkCode": "camo",
+    "park_name": "Castle Mountains National Monument"
+  },
+  {
     "parkCode": "lecl",
     "park_name": "Lewis & Clark National Historic Trail"
+  },
+  {
+    "parkCode": "laro",
+    "park_name": "Lake Roosevelt National Recreation Area"
   }
 ]
