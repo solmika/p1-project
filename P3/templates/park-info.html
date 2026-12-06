@@ -1,13 +1,21 @@
 <!doctype html>
 <html lang="en">
+  
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ park_name }} | National Park Information</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-  <p><a href="/">Back to search</a> | <a href="/saved-parks">Saved parks</a></p>
-  <h1>{{ park_name or park_code }}</h1>
+<body class="park-body">
+  <main class="park-page">
+
+    <nav class="park-nav">
+      <a href="/">Back to search</a> | <a href="/saved-parks">Saved parks</a>
+    </nav>
+
+    <header class="park-header">
+      <h1>{{ park_name or park_code }}</h1>
 
   <!-- Save / unsave -->
   {% if is_saved %}
@@ -52,8 +60,6 @@
           <p>Chance of precipitation: {{ day.precip }}%</p>
         </div>
       {% endfor %}
-    <p>https://open-meteo.com</p>
-    <p>Weather data by Open-Meteo.com</p>
     {% else %}
       <p>Pick a start and end date (within the next 2 weeks) to see the forecast.</p>
     {% endif %}
@@ -79,24 +85,61 @@
     {% endif %}
   </section>
 
-  <!-- Things to do -->
-  <section>
-    <h2>Things to do</h2>
-    {% if activities %}
-      <ul>
-        {% for a in activities %}
-          <li>
-            <strong>{{ a.name }}</strong><br>
-            {{ a.shortDescription }}
-            {% if a.locationDescription %}
-              <br><em>Location: {{ a.locationDescription }}</em>
-            {% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p>No activities listed for this park.</p>
-    {% endif %}
-  </section>
+      <section class="activities">
+        <h2>Things to do</h2>
+        <div class="park-panel">
+          {% if activities %}
+            <ul>
+              {% for a in activities %}
+                <li>{{ a.name }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No activities listed for this park.</p>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="weather">
+        <h2>Weather</h2>
+        <form class="weather-form" action="/park-info" method="get">
+          <input type="hidden" name="parkCode" value="{{ park_code }}">
+
+          <label class="weather-field">Start date:
+            <input class="weather-date" type="date" name="start_date"
+                   min="{{ min_date }}" max="{{ max_date }}"
+                   value="{{ start_date or '' }}" required>
+          </label>
+
+          <label class="weather-field">End date:
+            <input class="weather-date" type="date" name="end_date"
+                   min="{{ min_date }}" max="{{ max_date }}"
+                   value="{{ end_date or '' }}" required>
+          </label>
+
+          <button class="park-button show-weather" type="submit">Show weather</button>
+        </form>
+
+        {% if weather_error %}
+          <p class="weather-error">{{ weather_error }}</p>
+                {% elif weather %}
+          <div class="forecast">
+            {% for day in weather %}
+              <div class="weather-day">
+                <h3>{{ day.date }}</h3>
+                <p>High: {{ day.max_temp }} F / Low: {{ day.min_temp }} F</p>
+                <p>UV index: {{ day.uv_index }}</p>
+                <p>Max wind: {{ day.wind }} mph</p>
+                <p>Chance of precipitation: {{ day.precip }}%</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="weather-note">Pick a start and end date (within the next 2 weeks) to see the forecast.</p>
+        {% endif %}
+      </section>
+
+    </div>
+  </main>
 </body>
 </html>
