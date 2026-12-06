@@ -31,7 +31,8 @@ Our app will provide visitors, hikers, and campers with park and weather informa
 3. Install: `pip install -r requirements.txt`
 4. Get a free API key from the National Park Service at https://www.nps.gov/subjects/developer/get-started.htm and put it in an .env file, assigning the key to the variable `NPS_API_KEY`.
 5. Run: `cd P3` and then `python -m flask run --debug` in terminal, then open http://127.0.0.1:5000
-6. Run the tests: `python3 -m pytest`
+6. Open `watcher.py` and run it in a separate terminal so that the alerts for saved parks are kept updated.
+7. Run the tests: `python3 -m pytest`
 
 
 ## 6. What's hand-written vs. AI-generated: a one-sentence summary and a link to your P3/ai_use.md with more details.:
