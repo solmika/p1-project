@@ -85,7 +85,7 @@ def park_info():
         min_date=today.isoformat(),
         max_date=(today + timedelta(days=14)).isoformat())
 
-@app.route("/save")
+@app.route("/save", methods=["POST"])
 def save():
     park_code = request.form.get("parkCode", "").strip()
     park_name = request.form.get("park_name", "").strip()
