@@ -113,9 +113,11 @@
                <p>Chance of precipitation: {{ day.precip }}%</p>
              </div>
            {% endfor %}
-          <p>https://open-meteo.com/</p>
-          <p>Weather data by Open-Meteo.com</p>
          </div>
+
+         <p class="weather-credit">
+           Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>
+         </p>
        {% else %}
          <p class="weather-note">Pick a start and end date (within the next 2 weeks) to see the forecast.</p>
        {% endif %}

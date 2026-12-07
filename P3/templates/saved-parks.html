@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My parks: saved National Parks</title>
   <meta http-equiv="refresh" content="60">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -11,35 +12,37 @@
     <h1 class="saved__title">My parks</h1>
     <a class="saved-button" href="/">find more parks</a>
 
-    {% if not parks %}
-      <p class="saved__empty">Nothing saved yet. Search for a park and save it to see its alerts.</p>
-    {% else %}
-      {% for park in parks %}
-        <section class="saved-park">
-          <h2 class="saved-park__name">
-            <a href="/park-info?parkCode={{ park.parkCode }}">{{ park.park_name }}</a>
-          </h2>
+    <div class="saved__list">
+      {% if not parks %}
+        <p class="saved__empty">Nothing saved yet. Search for a park and save it to see its alerts.</p>
+      {% else %}
+        {% for park in parks %}
+          <section class="saved-park">
+            <h2 class="saved-park__name">
+              <a href="/park-info?parkCode={{ park.parkCode }}">{{ park.park_name }}</a>
+            </h2>
 
-          {% if park.alerts %}
-            {% for alert in park.alerts %}
-              <div class="alert">
-                <div class="alert__head">
-                  <span class="alert__label">{{ alert.category }}:</span>{{ alert.title }}
+            {% if park.alerts %}
+              {% for alert in park.alerts %}
+                <div class="alert">
+                  <div class="alert__head">
+                    <span class="alert__label">{{ alert.category }}:</span>{{ alert.title }}
+                  </div>
+                  <p class="alert__copy">{{ alert.description }}</p>
                 </div>
-                <p class="alert__copy">{{ alert.description }}</p>
-              </div>
-            {% endfor %}
-          {% else %}
-            <p class="saved-park__none">No current alerts.</p>
-          {% endif %}
+              {% endfor %}
+            {% else %}
+              <p class="saved-park__none">No current alerts.</p>
+            {% endif %}
 
-          <form action="/remove" method="post">
-            <input type="hidden" name="parkCode" value="{{ park.parkCode }}">
-            <button class="saved-button" type="submit">remove</button>
-          </form>
-        </section>
-      {% endfor %}
-    {% endif %}
+            <form action="/remove" method="post">
+              <input type="hidden" name="parkCode" value="{{ park.parkCode }}">
+              <button class="saved-button" type="submit">remove</button>
+            </form>
+          </section>
+        {% endfor %}
+      {% endif %}
+    </div>
   </main>
 </body>
 </html>

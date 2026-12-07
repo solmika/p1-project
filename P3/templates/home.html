@@ -6,26 +6,28 @@
   <title>National Parks</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="parks-page">
-  <nav class="parks-nav">
-    <a href="/saved-parks">Saved Parks</a>
-  </nav>
+<body>
+  <div class="parks-screen parks-screen--home">
+    <a class="saved-parks-label" href="/saved-parks">Saved Parks</a>
 
-  <main class="parks-hero">
     <h1 class="parks-title">National Parks</h1>
-    <p class="parks-instructions">Enter a state name in abbreviated form (e.g., "NY" for New York)</p>
+    <p class="parks-hint">Enter a state name in abbreviated form (e.g., "NY" for New York)</p>
 
-    <img src="{{ url_for('static', filename='birds1.png') }}" alt="Birds in flight" class="parks-art">
+    <img class="parks-birds"
+         src="{{ url_for('static', filename='birds1.png') }}"
+         alt="Birds in flight">
 
-    <form action="/results" class="parks-search">
-      <input type="text" id="stateCode" name="stateCode" value="{{ stateCode or '' }}" placeholder="WA" aria-label="Enter a state">
-      <button type="submit">Search</button>
+    <form action="/results" class="park-search">
+      <input type="text" id="stateCode" name="stateCode"
+             value="{{ stateCode or '' }}" placeholder="WA" aria-label="Enter a state">
+      <button type="submit"><span>Search</span></button>
     </form>
 
     {% if error %}
       <p role="alert" class="parks-error">{{ error }}</p>
     {% endif %}
-  </main>
+  </div>
 </body>
 </html>
+
 
