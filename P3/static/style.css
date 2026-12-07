@@ -300,7 +300,7 @@ body {
 .campgrounds li + li {
   margin-top: 28px;
 }
-/* add this */
+
 .campgrounds a {
   color: #3F271E;
 }
