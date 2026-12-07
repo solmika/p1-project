@@ -3,3 +3,6 @@
 __pycache__
 
 .pytest_cache
+
+parks.json
+last_alert.json
