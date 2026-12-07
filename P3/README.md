@@ -26,7 +26,7 @@ Our app will provide visitors, hikers, and campers with park and weather informa
 
 ## 5. How to run it
 
-1. Clone the repo and open the folder in VS Code.
+1. Clone the repo and open the folder in VS Code. Run: `git clone (https://github.com/solmika/p1-project.git)`
 2. Make a virtual environment: `python3 -m venv .venv`, then `source .venv/bin/activate` (Mac) or `.venv\Scripts\activate` (Windows).
 3. Install: `pip install -r requirements.txt`
 4. Get a free API key from the National Park Service at https://www.nps.gov/subjects/developer/get-started.htm and put it in an .env file, assigning the key to the variable `NPS_API_KEY`.
