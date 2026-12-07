@@ -24,21 +24,18 @@ We're a pair of design students in HCDE 310, learning Python and Flask.
 ## Our project
 The working direction is a small Flask web app for National Park visitors to find National Park information on campgrounds and things to do within the parks and to also check the weather conditions for their planned visit.
 
-- Primary concept: let a user enter a US state and return a list of National parks, then be able to select a park to view its campgrounds and activities and then select dates within the next two weeks to check weather conditions for their planned visit. Alternatively, a user can enter a National Park name, return matching campgrounds and activities, and view weather conditions for their planned visit. We will be using the National Park Service API and Open Meteo API to fetch this data.
-- Lens/depth: National parks, campgrounds, activities, and weather conditions for planned visits. User will be able to login and save their selections. User will also receive emails with National Park Service alerts for their saved parks.
-- Core noun: `NationalPark`; its intended fields are `name`, `state`, `campgrounds`, `activities`, and `weather`.
+- Primary concept: let a user enter a US state and return a list of National parks, then be able to select a park to view its campgrounds and activities and then select dates within the next two weeks to check weather conditions for their planned visit. We will be using the National Park Service API and Open Meteo API to fetch this data.
+- Lens/depth: National parks, campgrounds, activities, and weather conditions for planned visits. User will be able to save their selections. User will also be able to view National Park Service alerts for their saved parks.
+- Core noun: `NationalPark`; its intended fields are `fullName`, `stateCode`, `parkCode`, and `alerts`.
 - Persistence decision: National Park information and user selections must remain available after reload.
 - User flow under consideration: search by state or park name -> review result options -> select a park -> view campgrounds and activities -> select dates -> check weather conditions.
 - Planned APIs: National Park Service API and Open Meteo API. API-specific endpoints, limits, authentication, caching, and error behavior are not decided.
-- Source-of-truth documents: `p1.md` contains the concept, `inclass13.md` contains the initial noun/persistence decision, and `requirements.txt` contains the current dependencies.
+- Source-of-truth documents: `p1.md` contains the concept, `inclass13.md` contains the initial noun/persistence decision, and `requirements.txt` contains the current dependencies. `p2.md` contains the updated concept and design decisions.
 - There is no application code in the repository yet. Do not infer a folder structure or framework conventions beyond Flask.
 
 ## Not decided yet
--How will we save email addresses for users?
--How to send users emails about National Park Service alerts for their saved parks.
--How to store login credentials for users.
 -How to have a timer check for alerts and send email notifications to users.
--How exactly to combine data from the National Park Service API and Open Meteo API for displa
+-How exactly to combine data from the National Park Service API and Open Meteo API for display.
 
 
 ## Wrap up
