@@ -300,6 +300,14 @@ body {
 .campgrounds li + li {
   margin-top: 28px;
 }
+/* add this */
+.campgrounds a {
+  color: #3F271E;
+}
+
+.campgrounds a:visited {
+  color: #000;
+}
 
 .activities .park-panel {
   min-height: 753px;
