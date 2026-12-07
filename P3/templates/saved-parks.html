@@ -1,37 +1,46 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>My parks: saved National Parks</title><meta http-equiv="refresh" content="60"></head>
-  <h1>My Parks</h1>
-  <p><a href="/">Find more parks</a></p>
+<head>
+  <meta charset="utf-8">
+  <title>My parks: saved National Parks</title>
+  <meta http-equiv="refresh" content="60">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="saved-page">
+  <main class="saved">
+    <h1 class="saved__title">My parks</h1>
+    <a class="saved-button" href="/">find more parks</a>
 
-  {% if not parks %}
-  <p>Nothing saved yet. Search for a park and click "Save to my parks."</p>
-  {% else %}
-    <p>{{ parks|length }} parks saved</p>
-    <ul>
-    {% for park in parks %}
-      <li>
-        <a href="/park-info?parkCode={{ park.parkCode }}">{{ park.park_name }}</a>
+    {% if not parks %}
+      <p class="saved__empty">Nothing saved yet. Search for a park and save it to see its alerts.</p>
+    {% else %}
+      {% for park in parks %}
+        <section class="saved-park">
+          <h2 class="saved-park__name">
+            <a href="/park-info?parkCode={{ park.parkCode }}">{{ park.park_name }}</a>
+          </h2>
 
-        {% if park.alerts %}
-          <ul>
+          {% if park.alerts %}
             {% for alert in park.alerts %}
-              <li><strong>{{ alert.category }}:</strong> {{ alert.title }}
-                <p>{{ alert.description }}</p></li>
+              <div class="alert">
+                <div class="alert__head">
+                  <span class="alert__label">{{ alert.category }}:</span>{{ alert.title }}
+                </div>
+                <p class="alert__copy">{{ alert.description }}</p>
+              </div>
             {% endfor %}
-          </ul>
-        {% else %}
-          <p>No current alerts.</p>
-        {% endif %}
+          {% else %}
+            <p class="saved-park__none">No current alerts.</p>
+          {% endif %}
 
-        <form action="/remove" method="post">
-          <input type="hidden" name="parkCode" value="{{ park.parkCode }}">
-          <button>Remove</button>
-        </form>
-      </li>
-    {% endfor %}
-    </ul>
-  {% endif %}
+          <form action="/remove" method="post">
+            <input type="hidden" name="parkCode" value="{{ park.parkCode }}">
+            <button class="saved-button" type="submit">remove</button>
+          </form>
+        </section>
+      {% endfor %}
+    {% endif %}
+  </main>
 </body>
 </html>
 
