@@ -41,8 +41,13 @@ For hw6: We used Claude-generated AI for park-info.html. The park_info() functio
 Since hw6: we used AI to help us impliment visual design choices and with adapting the timer code from Canvas. `P3/ai_use.md`.
 
 ## 7. Limitations: be honest; this is a sign you know your project, not a weakness. 2–4 things it doesn't do well yet, and why. Think about: data (an API with gaps, rate limits, only one city), people (who it doesn't work for yet), and failures you know about but didn't fix. Example: "The trail API has no data outside Washington, so the app only works for local hikes."
-
-
+ 
+- Not all available NPS information: doesn't have all the information on National Parks that the NPS website has since this is just a small scale project.
+- One saved park list: everyone using the same copy shares one `parks.json`.
+- No email alerts: the alerts are shown in the saved park list and not sent to a user's email since that is beyond the scope of this project and we don't know how to save personal data securely.
 
 ## 8. Next steps: the 2–3 changes you'd make next, most important first, and what each would fix. At least one should come from your testing with people. Example: "Testers didn't notice the save button, so we'd move it next to each result."
 
+1. Let users login and save parks to their own individual list (a tester noticed that the save list wasn't specific to them, but was shared).
+2. Enable users to sign up to receive park alerts to their email address.
+3. Deploy the app online so that people can open it from a link.
